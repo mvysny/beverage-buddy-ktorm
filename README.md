@@ -3,7 +3,7 @@
 
 This is a [Vaadin](https://vaadin.com/)+[Kotlin](https://kotlinlang.org/)+[Ktorm](https://www.ktorm.org/) example application,
 used to demonstrate features of the Vaadin Java framework.
-A full-stack app: uses the H2 database instead of a dummy service. Requires Java 17+.
+A full-stack app: uses the H2 database instead of a dummy service. Requires Java 21+.
 Uses [ktorm-vaadin](https://github.com/mvysny/ktorm-vaadin).
 
 The Starter demonstrates the core Vaadin Flow concepts:
@@ -25,6 +25,19 @@ See the [online demo](https://beverage-buddy-ktorm.5678912.xyz/).
 
 Please see the [Vaadin Boot](https://github.com/mvysny/vaadin-boot#preparing-environment) documentation
 on how you run, develop and package this Vaadin-Boot-based app.
+
+## Hosting on v-herd.app
+
+The app is ready to be hosted on [v-herd.app](https://mvysny.github.io/shepherd-traefik/user/),
+which builds it with the Heroku Gradle buildpack (it ignores the `Dockerfile`):
+
+* the buildpack runs `./gradlew stage`, which builds the app in production mode into `build/install/beverage-buddy-ktorm/`;
+* [Procfile](Procfile) starts it on `$PORT` with a 128 MB heap;
+* [system.properties](system.properties) pins Java 21.
+
+Give the project 320 MB of memory. The JVM takes about 165 MB besides the heap, so the
+`-Xmx` in the `Procfile` must stay about 190 MB below the project's memory: past that,
+the kernel kills the app without a log line.
 
 ## Database
 

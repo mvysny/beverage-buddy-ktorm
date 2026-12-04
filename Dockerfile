@@ -16,13 +16,13 @@ RUN --mount=type=cache,target=/root/.gradle,sharing=locked \
     ./gradlew clean build -Pvaadin.productionMode --no-daemon --no-watch-fs
 WORKDIR /app/build/distributions/
 RUN ls -la
-RUN tar xvf app.tar
+RUN tar xvf beverage-buddy-ktorm.tar
 # At this point, we have the app (executable bash scrip plus a bunch of jars) in the
-# /app/build/distributions/app/ folder.
+# /app/build/distributions/beverage-buddy-ktorm/ folder.
 
 # The "Run" stage. Start with a clean image, and copy over just the app itself, omitting gradle, npm and any intermediate build files.
 FROM eclipse-temurin:21
-COPY --from=build /app/build/distributions/app /app/
+COPY --from=build /app/build/distributions/beverage-buddy-ktorm /app/
 WORKDIR /app/bin
 EXPOSE 8080
-ENTRYPOINT ["./app"]
+ENTRYPOINT ["./beverage-buddy-ktorm"]

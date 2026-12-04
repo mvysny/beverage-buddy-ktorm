@@ -6,7 +6,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 // Original project: https://github.com/vaadin/beverage-starter-flow
 
 plugins {
-    kotlin("jvm") version "2.4.20"
+    kotlin("jvm") version "2.5.0"
     application
     alias(libs.plugins.vaadin)
 }
@@ -15,6 +15,12 @@ defaultTasks("clean", "build")
 
 repositories {
     mavenCentral()
+}
+
+vaadin {
+    // v-herd.app's Heroku Gradle buildpack runs `./gradlew stage`. `-Pvaadin.productionMode`
+    // overrides this value, so it still works with any other task.
+    productionMode = gradle.startParameter.taskNames.contains("stage")
 }
 
 tasks.withType<Test> {
@@ -74,4 +80,10 @@ java {
 
 application {
     mainClass.set("com.vaadin.starter.beveragebuddy.MainKt")
+}
+
+// The buildpack's entry point; the Procfile starts what installDist leaves in build/install/.
+tasks.register("stage") {
+    group = "build"
+    dependsOn("installDist")
 }

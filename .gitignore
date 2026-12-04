@@ -10,3 +10,4 @@ target
 src/main/frontend/generated
 kls_database.db
 .kotlin
+.playwright-mcp/

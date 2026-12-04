@@ -14,9 +14,18 @@ Beverage Buddy is a demo Vaadin web application written in Kotlin, using Ktorm f
 ./gradlew test                               # Run all tests
 ./gradlew test --tests "*CategoryTest"       # Run a single test class
 ./gradlew build -Pvaadin.productionMode      # Production build
+./gradlew stage                              # What v-herd.app runs: production build into build/install/
 ```
 
-Requires JDK 21. Gradle 9.4.0 via wrapper.
+Requires JDK 21. Gradle via wrapper.
+
+## Hosting
+
+Hosted on v-herd.app, which builds with the Heroku Gradle buildpack, not the `Dockerfile`: it runs
+`./gradlew stage` (which also switches on production mode), then starts the `Procfile`'s `web:` line.
+`system.properties` pins the JDK; `settings.gradle.kts` pins the project name the `Procfile` path relies on.
+The JVM's non-heap memory is ~165 MB, so the `Procfile`'s `-Xmx` must stay ~190 MB below the project's
+memory setting (128 MB heap → 320 MB project).
 
 ## Architecture
 
@@ -35,7 +44,7 @@ Three-tier server-side app: Vaadin UI → Ktorm entities → H2 in-memory databa
 - **Ktorm** — SQL framework with active record entities; use `db { }` blocks for database operations
 - **Karibu Testing** — browserless Vaadin UI testing (no browser/Selenium needed)
 - **Flyway** — database migrations
-- **Javalin** — lightweight REST endpoints (mounted as servlet, cannot upgrade to 6+ until Javalin 7 due to Jetty version)
+- **Javalin** — lightweight REST endpoints (mounted as a servlet into Vaadin Boot's Jetty; Javalin's own Jetty is excluded)
 
 ## Testing
 
