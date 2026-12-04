@@ -19,7 +19,7 @@ This version of Beverage Buddy demoes the possibility of developing a Vaadin
 web application purely server-side in the Kotlin language. There is no
 JavaScript code in this project. We use Vaadin to avoid touching JavaScript after all.
 
-See the [online demo](https://beverage-buddy-ktorm.5678912.xyz/).
+See the [online demo](https://beverage-buddy-ktorm.v-herd.app/).
 
 # Documentation
 
